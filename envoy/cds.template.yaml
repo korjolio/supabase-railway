@@ -50,6 +50,11 @@ resources:
                   socket_address:
                     address: ${REST_HOST}
                     port_value: 3000
+                # Health check al servidor admin de PostgREST (PGRST_ADMIN_SERVER_PORT=3001):
+                # GET / genera el OpenAPI (catálogo completo) y con muchas funciones supera el
+                # statement_timeout de anon (57014 cada 7 s y ~0,4 vCPU de Postgres).
+                health_check_config:
+                  port_value: 3001
     ignore_health_on_host_removal: true
     health_checks:
       - timeout: 2s
@@ -57,7 +62,7 @@ resources:
         unhealthy_threshold: 3
         healthy_threshold: 2
         http_health_check:
-          path: /
+          path: /ready
     circuit_breakers:
       thresholds:
         - priority: DEFAULT

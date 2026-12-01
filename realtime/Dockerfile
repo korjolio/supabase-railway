@@ -1,6 +1,6 @@
 FROM golang:1.26-alpine AS secrets
 
-ARG SUPABASE_SECRETS_VERSION=main
+ARG SUPABASE_SECRETS_VERSION=12933c889f5537de3e833b2ea66c61b26f2eab4c
 
 RUN CGO_ENABLED=0 GOBIN=/out \
     go install github.com/6ixfalls/supabase/secrets/cmd/supabase-secrets@${SUPABASE_SECRETS_VERSION}
